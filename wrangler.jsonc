@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "schflr-status",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Verificação a cada 5 minutos, independente de o painel estar aberto.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "kv_namespaces": [
+    // Substitua pelo ID criado com: npx wrangler kv namespace create STATUS_KV
+    { "binding": "STATUS_KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
+  ],
+  "vars": {
+    "ALERT_CONFIRMATIONS": "2",
+    "SOURCE_TIMEOUT_MS": "8000"
+  }
+  // Segredos (nunca no código): wrangler secret put <NOME>
+  // TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, RESEND_API_KEY, ALERT_EMAIL_TO, ALERT_EMAIL_FROM,
+  // ADMIN_TOKEN, MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET, DASHBOARD_URL (opcional, pode ser var)
+}

@@ -1,0 +1,12 @@
+# Copie para .dev.vars (não versionado) para testar localmente.
+# Em produção use: npx wrangler secret put NOME
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+RESEND_API_KEY=
+ALERT_EMAIL_FROM=
+ALERT_EMAIL_TO=
+ADMIN_TOKEN=
+MS_TENANT_ID=
+MS_CLIENT_ID=
+MS_CLIENT_SECRET=
+DASHBOARD_URL=

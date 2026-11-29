@@ -1,0 +1,18 @@
+{
+  "name": "schflr-status",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SCHFLR Status: monitoramento de instabilidades de serviços digitais (Cloudflare Workers + KV + Cron)",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "test": "node --test test/*.test.js",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "deploy": "wrangler deploy",
+    "check:sources": "node scripts/check-sources.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "engines": { "node": ">=20" }
+}
