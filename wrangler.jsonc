@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "schflr-status",
+  "account_id": "20a74ef07a4146bd0a1375a4d5a68db5",
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
@@ -12,8 +13,8 @@
   // Verificação a cada 5 minutos, independente de o painel estar aberto.
   "triggers": { "crons": ["*/5 * * * *"] },
   "kv_namespaces": [
-    // Substitua pelo ID criado com: npx wrangler kv namespace create STATUS_KV
-    { "binding": "STATUS_KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
+    // Namespace "schflr-status" na conta schflr.com.br
+    { "binding": "STATUS_KV", "id": "66d1bd66bd8d44e6b3db802f00759886" }
   ],
   "vars": {
     "ALERT_CONFIRMATIONS": "2",
